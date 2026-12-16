@@ -1,0 +1,12 @@
+---
+import { getI18n } from "../i18n";
+const { t } = getI18n(Astro.url);
+const { prev, next } = Astro.props;
+---
+
+{(prev || next) && (
+  <nav class="flex flex-wrap justify-between my-10">
+    {prev && <a href={prev} rel="prev" class="btn btn-ghost">← {t.previous}</a>}
+    {next && <a href={next} rel="next" class="btn btn-ghost ml-auto">{t.next} →</a>}
+  </nav>
+)}

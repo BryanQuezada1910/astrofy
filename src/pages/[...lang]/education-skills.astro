@@ -1,51 +1,58 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import TimeLineElement from "../components/cv/TimeLine.astro";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import TimeLineElement from "@components/cv/TimeLine.astro";
+import { getI18n, languagePaths } from "../../i18n";
+
+export function getStaticPaths() {
+  return languagePaths();
+}
+
+const { t } = getI18n(Astro.url);
 ---
 
-<BaseLayout title="Education & Skills" sideBarActiveItemID="education-skills">
+<BaseLayout title={t.educationSkills} sideBarActiveItemID="education-skills">
     <div class="mb-5">
-      <div class="text-3xl w-full font-bold">Education</div>
+      <div class="text-3xl w-full font-bold">{t.education}</div>
     </div>
 
     <div class="time-line-container grid gap-4 mb-10">
       <TimeLineElement
-        title="Computer Systems Engineering"
-        subtitle="2020 to present at Universidad de El Salvador, Santa Ana, El Salvador"
+        title={t.degree}
+        subtitle={t.university}
       />
       <TimeLineElement
-        title="General Baccalaureate"
-        subtitle="2018 to 2019 Complejo Educativo Católico María Auxiliadora, Santa Ana, El Salvador"
+        title={t.diploma}
+        subtitle={t.school}
       />
     </div>
 
     <div class="mb-5">
-      <div class="text-3xl w-full font-bold">Certifications</div>
+      <div class="text-3xl w-full font-bold">{t.certifications}</div>
     </div>
 
     <ul class="list-disc mx-6 mb-10 grid gap-2">
       <li>
         <a href="/Certificado-Fusalmo.pdf" target="_blank"
-          >Backend Web Development (188 hours) - Fusalmo <span
-            class="text-sky-600 underline">See certificate</span
+          >{t.backendCourse} <span
+            class="text-sky-600 underline">{t.certificate}</span
           ></a
         >
       </li>
       <li>
         <a href="/Certificado-Universidad-Java-Udemy.pdf" target="_blank"
-          >Universidad Java - Cero a Experto (+150 hours) - Udemy <span
-            class="text-sky-600 underline">See certificate</span
+          >{t.javaCourse} <span
+            class="text-sky-600 underline">{t.certificate}</span
           ></a
         >
       </li>
     </ul>
 
     <div class="mb-5">
-      <div class="text-3xl w-full font-bold">Skills</div>
+      <div class="text-3xl w-full font-bold">{t.skills}</div>
     </div>
 
     <div class="mb-5">
-      <div class="text-xl w-full font-bold">Languages</div>
+      <div class="text-xl w-full font-bold">{t.programmingLanguages}</div>
     </div>
     <ul class="list-disc md:columns-3 columns-2 mx-6 mb-5">
       <li>HTML</li>
@@ -58,7 +65,7 @@ import TimeLineElement from "../components/cv/TimeLine.astro";
 
     <div class="mb-5">
       <div class="text-xl w-full font-bold">
-        Frameworks, Libraries, and Execution Environments
+        {t.frameworks}
       </div>
     </div>
     <ul class="list-disc md:columns-3 columns-2 mx-6 mb-5">
@@ -79,7 +86,7 @@ import TimeLineElement from "../components/cv/TimeLine.astro";
     </ul>
 
     <div class="mb-5">
-      <div class="text-xl w-full font-bold">Databases</div>
+      <div class="text-xl w-full font-bold">{t.databases}</div>
     </div>
     <ul class="list-disc md:columns-3 columns-2 mx-6 mb-5">
       <li>MongoDB</li>
@@ -87,7 +94,7 @@ import TimeLineElement from "../components/cv/TimeLine.astro";
     </ul>
 
     <div class="mb-5">
-      <div class="text-xl w-full font-bold">Development Tools</div>
+      <div class="text-xl w-full font-bold">{t.tools}</div>
     </div>
     <ul class="list-disc md:columns-3 columns-2 mx-6 mb-5">
       <li>Docker</li>
@@ -97,7 +104,7 @@ import TimeLineElement from "../components/cv/TimeLine.astro";
       <li>Figma</li>
     </ul>
     <div class="mb-5">
-      <div class="text-xl w-full font-bold">Cloud Services</div>
+      <div class="text-xl w-full font-bold">{t.cloud}</div>
     </div>
     <ul class="list-disc md:columns-3 columns-2 mx-6 mb-5">
       <li>AWS</li>
@@ -107,12 +114,10 @@ import TimeLineElement from "../components/cv/TimeLine.astro";
     </ul>
 
     <div class="mb-5">
-      <div class="text-3xl w-full font-bold">Languages</div>
+      <div class="text-3xl w-full font-bold">{t.languages}</div>
     </div>
     <ul class="list-disc md:columns-3 columns-2 mx-6 mb-5">
-      <li>Spanish - Native</li>
-      <li>English - Intermediate</li>
+      <li>{t.spanishLevel}</li>
+      <li>{t.englishLevel}</li>
     </ul>
-
-    
 </BaseLayout>

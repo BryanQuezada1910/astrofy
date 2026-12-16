@@ -1,0 +1,14 @@
+---
+import ProjectList from "@components/ProjectList.astro";
+import { localizedPages } from "../../../i18n";
+import { getProjects } from "../../../lib/content";
+
+export async function getStaticPaths({ paginate }) {
+  return localizedPages(async (lang, params) => {
+    const projects = await getProjects(lang);
+    return paginate(projects, { params, pageSize: 10 });
+  });
+}
+---
+
+<ProjectList page={Astro.props.page} />

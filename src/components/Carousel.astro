@@ -1,4 +1,7 @@
 ---
+import { getI18n } from "../i18n";
+const { t } = getI18n(Astro.url);
+
 interface Props {
     images: string[];    
 }
@@ -9,7 +12,7 @@ const { images } = Astro.props;
 <div class="carousel w-full" id="carousel">
     {images.map((image, index) => (
         <div id={`item${index + 1}`} class="carousel-item w-full">
-            <img src={image} alt={`Carousel image ${index + 1}`} class="w-full aspect-video" />
+            <img src={image} alt={`${t.carouselImage} ${index + 1}`} class="w-full aspect-video" />
         </div>
     ))}
 </div>
@@ -17,7 +20,8 @@ const { images } = Astro.props;
 <div class="flex flex-wrap w-full justify-center gap-2 py-2">
     {images.map((_, index) => (
         <button 
-            data-index={index + 1} 
+            data-index={index + 1}
+            aria-label={`${t.showImage} ${index + 1}`}
             class="btn btn-sm btn-secondary btn-outline carousel-button"
         >
             {index + 1}

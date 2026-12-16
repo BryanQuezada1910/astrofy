@@ -1,0 +1,22 @@
+---
+import StoreItemLayout from "@layouts/StoreItemLayout.astro";
+import { localizedPages } from "../../../i18n";
+import { getItems } from "../../../lib/content";
+
+export async function getStaticPaths() {
+  return localizedPages(async (lang, params) => {
+    const entries = await getItems(lang);
+    return entries.map((entry) => ({
+      params: { ...params, slug: entry.slug },
+      props: { entry },
+    }));
+  });
+}
+
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+---
+
+<StoreItemLayout {...entry.data}>
+  <Content />
+</StoreItemLayout>

@@ -5,12 +5,15 @@ import Footer from "../components/Footer.astro";
 import SideBar from "../components/SideBar.astro";
 import { ViewTransitions } from "astro:transitions";
 
-import { SITE_TITLE, SITE_DESCRIPTION, TRANSITION_API } from "../config";
+import { TRANSITION_API } from "../config";
+import { getI18n } from "../i18n";
+
+const { lang, t } = getI18n(Astro.url);
 
 const {
   image,
-  title = SITE_TITLE,
-  description = SITE_DESCRIPTION,
+  title = t.siteTitle,
+  description = t.siteDescription,
   includeSidebar = true,
   sideBarActiveItemID,
   ogType,
@@ -18,7 +21,7 @@ const {
 ---
 
 <!doctype html>
-<html lang="en" data-theme="night">
+<html lang={lang} data-theme="night">
   <head>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-FYV7P56682"></script>
@@ -35,9 +38,9 @@ const {
   </head>
   <body>
     <div class="bg-base-100 drawer lg:drawer-open">
-      <input id="my-drawer" type="checkbox" class="drawer-toggle" />
+      <input id="my-drawer" type="checkbox" class="drawer-toggle" aria-label={t.openMenu} />
       <div class="drawer-content bg-base-100">
-        <Header title={SITE_TITLE} />
+        <Header includeSidebar={includeSidebar} />
         <div class="md:flex md:justify-center">
           <main class="p-6 pt-10 lg:max-w-[1080px] max-w-[100vw]">
             <slot />

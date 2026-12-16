@@ -1,0 +1,40 @@
+---
+import type { Page } from "astro";
+import type { getProjects } from "../lib/content";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import HorizontalCard from "./HorizontalCard.astro";
+import Pagination from "./Pagination.astro";
+import { getI18n } from "../i18n";
+
+interface Props {
+  page: Page<Awaited<ReturnType<typeof getProjects>>[number]>;
+}
+
+const { page } = Astro.props;
+const { t, href } = getI18n(Astro.url);
+const title = Astro.params.tag ? `${t.projects} - ${Astro.params.tag}` : t.projects;
+---
+
+<BaseLayout title={title} sideBarActiveItemID="projects">
+  <div class="text-3xl w-full font-bold mb-5">{title}</div>
+  {page.data.length === 0 ? (
+    <p class="bg-base-200 border-l-4 border-secondary p-4">{t.noProjects}</p>
+  ) : (
+    <ul>
+      {page.data.map(({ data, slug }) => (
+        <li>
+          <HorizontalCard
+            title={data.title}
+            img={data.images?.[0] ?? "/image-not-found.webp"}
+            desc={data.description}
+            url={href(`/projects/${slug}`)}
+            badge={data.badge}
+            tags={data.tags}
+          />
+          <div class="divider my-0" />
+        </li>
+      ))}
+    </ul>
+  )}
+  <Pagination {...page.url} />
+</BaseLayout>

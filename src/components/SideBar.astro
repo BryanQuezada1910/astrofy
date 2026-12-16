@@ -2,15 +2,21 @@
 import SideBarFooter from "./SideBarFooter.astro";
 import { Image } from "astro:assets";
 import SideBarMenu from "./SideBarMenu.astro";
+import LanguageSwitch from "./LanguageSwitch.astro";
+import { getI18n } from "../i18n";
+const { t, href } = getI18n(Astro.url);
 const { sideBarActiveItemID } = Astro.props;
 ---
 
 <div class="drawer-side z-40">
-  <label for="my-drawer" class="drawer-overlay"></label>
-  <aside class="px-2 pt-2 h-auto min-h-full w-[19rem] bg-base-200 text-base-content flex flex-col">
+  <label for="my-drawer" class="drawer-overlay" aria-label={t.closeMenu}></label>
+  <aside class="relative px-2 pt-2 h-auto min-h-full w-[19rem] bg-base-200 text-base-content flex flex-col">
+    <div class="absolute top-2 right-3 hidden lg:block">
+      <LanguageSwitch />
+    </div>
     <label class="swap swap-rotate absolute top-2 left-2 z-10">
       <!-- this hidden checkbox controls the state -->
-      <input type="checkbox" class="theme-controller" value="night" />
+      <input type="checkbox" class="theme-controller" aria-label={t.changeTheme} value="night" />
 
       <!-- sun icon -->
       <svg
@@ -35,10 +41,10 @@ const { sideBarActiveItemID } = Astro.props;
       </svg>
     </label>
     <div class="w-fit mx-auto mt-10 mb-6">
-      <a href="/">
+      <a href={href("/")}>
         <div class="avatar transition ease-in-out hover:scale-[102%] block m-auto">
           <div class="w-[8.5rem]">
-            <Image class="mask mask-circle" format="webp" width={300} height={300} src="/profilePicCompress.png" alt="Profile image" />
+            <Image class="mask mask-circle" format="webp" width={300} height={300} src="/profilePicCompress.png" alt={t.profileImage} />
           </div>
         </div>
       </a>

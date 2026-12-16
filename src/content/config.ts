@@ -35,5 +35,11 @@ const storeCollection = defineCollection({ schema: storeSchema });
 
 export const collections = {
     'projects': projectsCollection,
-    'store': storeCollection
+    'projectsEs': defineCollection({
+        schema: projectsSchema.pick({ description: true, badge: true }),
+    }),
+    'store': storeCollection,
+    'storeEs': defineCollection({
+        schema: storeSchema.pick({ title: true, description: true, badge: true, custom_link_label: true }),
+    }),
 }

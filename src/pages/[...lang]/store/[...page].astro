@@ -1,0 +1,34 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import HorizontalShopItem from "@components/HorizontalShopItem.astro";
+import Pagination from "@components/Pagination.astro";
+import { getI18n, localizedPages } from "../../../i18n";
+import { getItems } from "../../../lib/content";
+
+export async function getStaticPaths({ paginate }) {
+  return localizedPages(async (lang, params) => {
+    const items = await getItems(lang);
+    return paginate(items, { params, pageSize: 10 });
+  });
+}
+
+const { page } = Astro.props;
+const { t, href } = getI18n(Astro.url);
+---
+
+<BaseLayout title={t.store} sideBarActiveItemID="store">
+  <ul>
+    {page.data.map(({ data, slug }) => (
+      <li>
+        <HorizontalShopItem
+          {...data}
+          img={data.heroImage}
+          desc={data.description}
+          url={href(`/store/${slug}`)}
+        />
+        <div class="divider my-0" />
+      </li>
+    ))}
+  </ul>
+  <Pagination {...page.url} />
+</BaseLayout>

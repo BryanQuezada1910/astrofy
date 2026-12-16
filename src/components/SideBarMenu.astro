@@ -1,16 +1,25 @@
 ---
+import { getI18n } from "../i18n";
 const { sideBarActiveItemID } = Astro.props;
-const activeClass = "bg-primary text-primary-content"; // Clase mejorada para el elemento activo
+const { t, href } = getI18n(Astro.url);
+const links = [
+  { id: "home", path: "/", label: t.home },
+  { id: "projects", path: "/projects", label: t.projects },
+  { id: "education-skills", path: "/education-skills", label: t.educationSkills },
+];
 ---
 
 <ul class="menu grow shrink menu-md overflow-y-auto gap-1">
-    <li><a class="py-3 text-base" id="home" href="/"><b>Home</b></a></li>
-    <li><a class="py-3 text-base" id="projects" href="/projects"><b>Projects</b></a></li>
-    <!-- <li><a class="py-3 text-base" id="store" href="/store">Store</a></li> -->
-    <li><a class="py-3 text-base" id="education-skills" href="/education-skills"><b>Education & Skills</b></a></li>
+  {links.map(({ id, path, label }) => (
+    <li>
+      <a
+        class:list={["py-3 text-base", { "bg-primary text-primary-content": id === sideBarActiveItemID }]}
+        aria-current={id === sideBarActiveItemID ? "page" : undefined}
+        id={id}
+        href={href(path)}
+      >
+        <b>{label}</b>
+      </a>
+    </li>
+  ))}
 </ul>
-
-<script define:vars={{ sideBarActiveItemID: sideBarActiveItemID, activeClass: activeClass }}>
-const activeItemElem = document.getElementById(sideBarActiveItemID);
-activeItemElem && activeItemElem.classList.add(...activeClass.split(" "));
-</script>
