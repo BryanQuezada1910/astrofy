@@ -1,6 +1,6 @@
 export default {
   siteTitle: "Bryan Quezada - Portafolio personal",
-  siteDescription: "Portafolio personal de Bryan Quezada, ingeniero de sistemas y desarrollador web.",
+  siteDescription: "Portafolio de Bryan Quezada, desarrollador full stack con experiencia en aplicaciones web y móviles.",
   home: "Inicio",
   projects: "Proyectos",
   store: "Tienda",
@@ -16,7 +16,7 @@ export default {
   introduction: "Soy Bryan Quezada",
   role: "Desarrollador full stack",
   availability: "Disponible para trabajar",
-  bio: "Estudio Ingeniería de Sistemas Informáticos y soy desarrollador full stack con experiencia en aplicaciones web y móviles. Llevo más de tres años trabajando en proyectos de programación que me han permitido dominar tecnologías clave de backend y frontend.",
+  bio: "Soy desarrollador full stack con experiencia en aplicaciones web y móviles. Llevo más de tres años trabajando en proyectos de frontend y backend. Completé el 100 % del plan de estudios en la Universidad de El Salvador y estoy en proceso de obtener mi título de Ingeniero en Sistemas.",
   downloadCV: "Descargar CV",
   contactMe: "Contáctame",
   experience: "Experiencia",
@@ -49,7 +49,8 @@ export default {
 
   education: "Formación académica",
   degree: "Ingeniería de Sistemas Informáticos",
-  university: "Desde 2020 hasta la actualidad en la Universidad de El Salvador, Santa Ana, El Salvador",
+  university: "Universidad de El Salvador, Santa Ana, El Salvador · Inicio en 2020",
+  degreeStatus: "Aprobé todas las asignaturas de la carrera y estoy en proceso de obtener mi título de Ingeniero en Sistemas.",
   diploma: "Bachillerato general",
   school: "De 2018 a 2019 en el Complejo Educativo Católico María Auxiliadora, Santa Ana, El Salvador",
   certifications: "Certificaciones",

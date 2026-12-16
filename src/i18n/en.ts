@@ -2,7 +2,7 @@ import type es from "./es";
 
 export default {
   siteTitle: "Bryan Quezada - Personal Portfolio",
-  siteDescription: "Bryan Quezada's personal portfolio, Systems Engineer and Web Developer",
+  siteDescription: "Bryan Quezada’s portfolio of work as a full-stack developer building web and mobile applications.",
   home: "Home",
   projects: "Projects",
   store: "Store",
@@ -18,7 +18,7 @@ export default {
   introduction: "I'm Bryan Quezada",
   role: "FullStack Developer",
   availability: "Open to work",
-  bio: "Computer Systems Engineering student and FullStack developer with experience creating web and mobile applications. For over three years, I've been involved in programming projects, which has allowed me to master key technologies for backend and frontend development.",
+  bio: "I'm a full-stack developer with experience building web and mobile applications. I've worked on frontend and backend projects for more than three years. I've completed all my coursework at Universidad de El Salvador and am in the final stages of earning my degree in Systems Engineering.",
   downloadCV: "Download CV",
   contactMe: "Contact me",
   experience: "Experience",
@@ -51,7 +51,8 @@ export default {
 
   education: "Education",
   degree: "Computer Systems Engineering",
-  university: "2020 to present at Universidad de El Salvador, Santa Ana, El Salvador",
+  university: "Universidad de El Salvador, Santa Ana, El Salvador · Started in 2020",
+  degreeStatus: "I've completed all required coursework and am in the final stages of earning my degree in Systems Engineering.",
   diploma: "General Baccalaureate",
   school: "2018 to 2019 at Complejo Educativo Católico María Auxiliadora, Santa Ana, El Salvador",
   certifications: "Certifications",

@@ -19,7 +19,9 @@ const { t } = getI18n(Astro.url);
       <TimeLineElement
         title={t.degree}
         subtitle={t.university}
-      />
+      >
+        {t.degreeStatus}
+      </TimeLineElement>
       <TimeLineElement
         title={t.diploma}
         subtitle={t.school}
