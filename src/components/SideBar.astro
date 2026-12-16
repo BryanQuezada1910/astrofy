@@ -16,7 +16,7 @@ const { sideBarActiveItemID } = Astro.props;
     </div>
     <label class="swap swap-rotate absolute top-2 left-2 z-10">
       <!-- this hidden checkbox controls the state -->
-      <input type="checkbox" class="theme-controller" aria-label={t.changeTheme} value="night" />
+      <input type="checkbox" data-theme-toggle aria-label={t.changeTheme} />
 
       <!-- sun icon -->
       <svg
@@ -54,28 +54,45 @@ const { sideBarActiveItemID } = Astro.props;
   </aside>
 </div>
 
-<script is:inline>
-  function handleTheme() {
-    const themeControllers = document.querySelectorAll('.theme-controller');
-    const root = document.documentElement;
-    const savedTheme = localStorage.getItem('theme') || 'night';
-    
-    root.setAttribute('data-theme', savedTheme);
-    themeControllers.forEach(ctrl => ctrl.checked = savedTheme === 'night');
-    
-    themeControllers.forEach(ctrl => {
-      ctrl.removeEventListener('change', handleChange);
-      ctrl.addEventListener('change', handleChange);
+<script>
+  const root = document.documentElement;
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  let theme = root.dataset.theme ?? "night";
+  let activeTransition: ViewTransition | undefined;
+
+  function syncTheme() {
+    root.dataset.theme = theme;
+    const toggle = document.querySelector<HTMLInputElement>("[data-theme-toggle]");
+    if (toggle) toggle.checked = theme === "night";
+  }
+
+  document.addEventListener("change", (event) => {
+    const toggle = event.target;
+    if (!(toggle instanceof HTMLInputElement) || !toggle.matches("[data-theme-toggle]")) return;
+
+    theme = toggle.checked ? "night" : "secondarytheme";
+    try {
+      localStorage.setItem("theme", theme);
+    } catch {
+      // The theme still works for this visit if storage is blocked.
+    }
+
+    if (!document.startViewTransition || reducedMotion.matches) {
+      syncTheme();
+      return;
+    }
+
+    root.setAttribute("data-theme-transition", "");
+    const transition = document.startViewTransition(syncTheme);
+    activeTransition = transition;
+    transition.finished.finally(() => {
+      if (activeTransition === transition) {
+        root.removeAttribute("data-theme-transition");
+        activeTransition = undefined;
+      }
     });
-  }
+  });
 
-  function handleChange(event) {
-    const theme = event.target.checked ? 'night' : 'secondarytheme';
-    document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('theme', theme);
-  }
-
-  document.addEventListener('DOMContentLoaded', handleTheme);
-  
-  document.addEventListener('astro:after-swap', handleTheme);
+  syncTheme();
+  document.addEventListener("astro:after-swap", syncTheme);
 </script>
