@@ -72,9 +72,14 @@ const projects = await getProjects(lang);
     <div class="section-head"><h2><Icon name="briefcase-business" size={24} />{t.experience}</h2></div>
     {t.jobs.map(job => (
       <article class="job" data-reveal>
-        <span class:list={["emblem", {tour: job.project}]} aria-hidden="true">
-          {job.project ? <img src="/chivotour/chivotour.webp" alt="" width="46" height="46" loading="lazy" /> : "TI"}
-        </span>
+        <img
+          class:list={["emblem", { tour: job.project === "/projects/chivotour" }]}
+          src={job.project === "/projects/chivotour" ? "/chivotour/chivotour.webp" : "/tinegocios.jpg"}
+          alt=""
+          width="46"
+          height="46"
+          loading="lazy"
+        />
         <div>
           <h3>{job.title}</h3>
           <p class="date">{job.dates}</p>
@@ -149,10 +154,9 @@ const projects = await getProjects(lang);
   .job { position: relative; display: flex; gap: 20px; }
   .job:not(:last-child) { padding-bottom: 34px; }
   .job:not(:last-child)::before { content: ""; position: absolute; left: 23px; top: 48px; bottom: 0; border-left: 1px solid var(--line); }
-  .emblem { background: #284ccd; color: white; font-size: 1.32rem; font-weight: 850; letter-spacing: -.08em; height: 46px; flex: 0 0 46px; display: grid; place-items: center; border-radius: 13px; }
+  .emblem { width: 46px; height: 46px; flex: 0 0 46px; border-radius: 13px; }
   /* Show the ChivoTour mark from the header of the original screenshot. */
-  .tour { overflow: hidden; background: #005c50; }
-  .tour img { width: 46px; height: 46px; object-fit: none; object-position: -51px -13px; }
+  .tour { object-fit: none; object-position: -51px -13px; }
   .job .date { margin: 4px 0 12px; color: var(--subtle); font-size: .85rem; }
   .job summary { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; margin-top: 10px; font-weight: 530; font-size: .9rem; color: var(--mint); }
   .job details[open] summary :global(svg) { transform: rotate(180deg); }
