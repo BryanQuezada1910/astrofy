@@ -15,6 +15,7 @@ const {
   title = t.siteTitle,
   description = t.siteDescription,
   includeSidebar = true,
+  showFooterContact = true,
   sideBarActiveItemID,
   ogType,
 } = Astro.props;
@@ -46,19 +47,18 @@ const {
     <BaseHead title={title} description={description} image={image} ogType={ogType} />
     {TRANSITION_API && <ViewTransitions />}
   </head>
-  <body>
-    <div class="bg-base-100 drawer lg:drawer-open">
-      <input id="my-drawer" type="checkbox" class="drawer-toggle" aria-label={t.openMenu} />
-      <div class="drawer-content bg-base-100">
-        <Header includeSidebar={includeSidebar} />
-        <div class="md:flex md:justify-center">
-          <main class="p-6 pt-10 lg:max-w-[1080px] max-w-[100vw]">
-            <slot />
-          </main>
-        </div>
-        <Footer />
+  <body id="top">
+    <a href="#main" class="skip-link">{t.skip}</a>
+    <Header includeSidebar={includeSidebar} />
+    {includeSidebar && <SideBar sideBarActiveItemID={sideBarActiveItemID} />}
+    <div class:list={["canvas", { "has-rail": includeSidebar }]}>
+      <div class="container-inner">
+        <main id="main" tabindex="-1">
+          <slot />
+        </main>
+        <Footer showContact={showFooterContact} />
       </div>
-      {includeSidebar && <SideBar sideBarActiveItemID={sideBarActiveItemID} />}
     </div>
+    <script src="../lib/interactions.ts"></script>
   </body>
 </html>

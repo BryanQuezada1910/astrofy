@@ -1,0 +1,34 @@
+---
+import Icon from "./Icon.astro";
+import { getI18n } from "../i18n";
+import { technology } from "../lib/technologies";
+
+interface Props {
+  tags: string[];
+  linked?: boolean;
+}
+const { tags, linked = false } = Astro.props;
+const { href } = getI18n(Astro.url);
+const Tag = linked ? "a" : "span";
+---
+
+<ul class="technologies">
+  {tags.map((tag) => {
+    const { name, logo } = technology(tag);
+    return (
+      <li>
+        <Tag href={linked ? href(`/projects/tag/${encodeURIComponent(tag)}`) : undefined}>
+          {name === "SQL" || name === "ESP32" ? (
+            <Icon name={name === "SQL" ? "database" : "cpu"} size={16} />
+          ) : name === "Strapi CMS" ? (
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+              <rect width="24" height="24" rx="5" fill="#4945ff"/>
+              <path d="M5 6h13v13h-5v-8H5zm0 7h6v6H5z" fill="#fff"/>
+            </svg>
+          ) : <Icon name={logo} size={16} brand />}
+          {name}
+        </Tag>
+      </li>
+    );
+  })}
+</ul>

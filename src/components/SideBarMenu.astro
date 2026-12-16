@@ -1,25 +1,22 @@
 ---
+import Icon from "./Icon.astro";
 import { getI18n } from "../i18n";
 const { sideBarActiveItemID } = Astro.props;
 const { t, href } = getI18n(Astro.url);
 const links = [
-  { id: "home", path: "/", label: t.home },
-  { id: "projects", path: "/projects", label: t.projects },
-  { id: "education-skills", path: "/education-skills", label: t.educationSkills },
+  { id: "home", path: href("/"), label: t.home, icon: "house" },
+  { id: "projects", path: href("/projects"), label: t.projects, icon: "folder-open" },
+  { id: "about", path: href("/#about"), label: t.about, icon: "user-round" },
+  { id: "experience", path: href("/#experience"), label: t.experience, icon: "briefcase-business" },
+  { id: "education-skills", path: href("/education-skills"), label: t.training, icon: "graduation-cap" },
+  { id: "skills", path: href("/education-skills#skills"), label: t.skills, icon: "code-xml" },
+  { id: "contact", path: href("/contact"), label: t.contact, icon: "mail" },
 ];
 ---
-
-<ul class="menu grow shrink menu-md overflow-y-auto gap-1">
-  {links.map(({ id, path, label }) => (
-    <li>
-      <a
-        class:list={["py-3 text-base", { "bg-primary text-primary-content": id === sideBarActiveItemID }]}
-        aria-current={id === sideBarActiveItemID ? "page" : undefined}
-        id={id}
-        href={href(path)}
-      >
-        <b>{label}</b>
-      </a>
-    </li>
+<nav class="navigation" aria-label={t.navigation} data-page={sideBarActiveItemID}>
+  {links.map(({id, path, label, icon}) => (
+    <a href={path} data-section={id} aria-current={id === sideBarActiveItemID ? "page" : undefined}>
+      <Icon name={icon} /><span>{label}</span>
+    </a>
   ))}
-</ul>
+</nav>

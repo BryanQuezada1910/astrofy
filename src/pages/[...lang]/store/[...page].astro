@@ -17,6 +17,7 @@ const { t, href } = getI18n(Astro.url);
 ---
 
 <BaseLayout title={t.store} sideBarActiveItemID="store">
+  <h1 class="mb-6">{t.store}</h1>
   <ul>
     {page.data.map(({ data, slug }) => (
       <li>

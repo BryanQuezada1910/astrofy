@@ -1,0 +1,27 @@
+---
+import { icons as lucide } from "@iconify-json/lucide";
+import { icons as devicon } from "@iconify-json/devicon";
+
+interface Props {
+  name: string;
+  size?: number;
+  brand?: boolean;
+  class?: string;
+}
+
+const { name, size = 20, brand = false, class: className } = Astro.props;
+const collection = brand ? devicon : lucide;
+const icon = collection.icons[name];
+if (!icon) throw new Error(`Missing icon: ${name}`);
+const width = icon.width ?? collection.width;
+const height = icon.height ?? collection.height;
+---
+
+<svg
+  aria-hidden="true"
+  width={size}
+  height={size}
+  viewBox={`0 0 ${width} ${height}`}
+  class:list={["icon", className, brand && `brand-${name}`]}
+  set:html={icon.body}
+/>

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "@layouts/BaseLayout.astro";
-import TimeLineElement from "@components/cv/TimeLine.astro";
+import Technologies from "@components/Technologies.astro";
+import Icon from "@components/Icon.astro";
 import { getI18n, languagePaths } from "../../i18n";
 
 export function getStaticPaths() {
@@ -8,118 +9,72 @@ export function getStaticPaths() {
 }
 
 const { t } = getI18n(Astro.url);
+const skills = [
+  { category: "Frontend", icon: "monitor", tags: ["React", "Vue.js", "Astro", "Quasar", "Tailwind CSS"] },
+  { category: "Backend", icon: "server", tags: ["Node.js", "Express", "Spring Boot", "Socket.IO", "Strapi CMS", "JWT", "OAuth 2.0"] },
+  { category: t.mobile, icon: "smartphone", tags: ["React Native", "Expo"] },
+  { category: t.databases, icon: "database", tags: ["MongoDB", "MySQL", "Mongoose"] },
+  { category: t.programmingLanguages, icon: "code-xml", tags: ["HTML", "CSS", "JavaScript", "TypeScript", "Java", "SQL"] },
+  { category: t.tools, icon: "wrench", tags: ["Docker", "Git", "GitHub", "Visual Studio Code", "Figma"] },
+  { category: t.cloud, icon: "cloud", tags: ["AWS", "Heroku", "Netlify", "MongoDB Atlas"] },
+];
+const certificates = [
+  [t.backendCourse, "/Certificado-Fusalmo.pdf"],
+  [t.javaCourse, "/Certificado-Universidad-Java-Udemy.pdf"],
+];
 ---
 
 <BaseLayout title={t.educationSkills} sideBarActiveItemID="education-skills">
-    <div class="mb-5">
-      <div class="text-3xl w-full font-bold">{t.education}</div>
+  <h1>{t.educationSkills}</h1>
+  <section>
+    <div class="section-head"><h2><Icon name="graduation-cap" size={25} />{t.education}</h2></div>
+    <div class="milestone">
+      <h3>{t.degree}</h3>
+      <p>{t.university}</p>
+      <p>{t.degreeStatus}</p>
     </div>
-
-    <div class="time-line-container grid gap-4 mb-10">
-      <TimeLineElement
-        title={t.degree}
-        subtitle={t.university}
-      >
-        {t.degreeStatus}
-      </TimeLineElement>
-      <TimeLineElement
-        title={t.diploma}
-        subtitle={t.school}
-      />
+    <div class="milestone">
+      <h3>{t.diploma}</h3>
+      <p>{t.school}</p>
     </div>
-
-    <div class="mb-5">
-      <div class="text-3xl w-full font-bold">{t.certifications}</div>
+  </section>
+  <section id="skills">
+    <div class="section-head"><h2><Icon name="layers" size={24} />{t.skills}</h2></div>
+    <div class="skill-grid">
+      {skills.map(({ category, icon, tags }) => (
+        <article data-reveal>
+          <h3><Icon name={icon} size={19} />{category}</h3>
+          <Technologies tags={tags} />
+        </article>
+      ))}
+      <article data-reveal>
+        <h3><Icon name="languages" size={19} />{t.languages}</h3>
+        <p>{t.spanishLevel}</p>
+        <p>{t.englishLevel}</p>
+      </article>
     </div>
-
-    <ul class="list-disc mx-6 mb-10 grid gap-2">
-      <li>
-        <a href="/Certificado-Fusalmo.pdf" target="_blank"
-          >{t.backendCourse} <span
-            class="text-sky-600 underline">{t.certificate}</span
-          ></a
-        >
-      </li>
-      <li>
-        <a href="/Certificado-Universidad-Java-Udemy.pdf" target="_blank"
-          >{t.javaCourse} <span
-            class="text-sky-600 underline">{t.certificate}</span
-          ></a
-        >
-      </li>
-    </ul>
-
-    <div class="mb-5">
-      <div class="text-3xl w-full font-bold">{t.skills}</div>
-    </div>
-
-    <div class="mb-5">
-      <div class="text-xl w-full font-bold">{t.programmingLanguages}</div>
-    </div>
-    <ul class="list-disc md:columns-3 columns-2 mx-6 mb-5">
-      <li>HTML</li>
-      <li>CSS</li>
-      <li>JavaScript</li>
-      <li>TypeScript</li>
-      <li>Java</li>
-      <li>SQL</li>
-    </ul>
-
-    <div class="mb-5">
-      <div class="text-xl w-full font-bold">
-        {t.frameworks}
-      </div>
-    </div>
-    <ul class="list-disc md:columns-3 columns-2 mx-6 mb-5">
-      <li>Node.js</li>
-      <li>Express</li>
-      <li>React Native</li>
-      <li>Springboot</li>
-      <li>Astro Framework</li>
-      <li>React</li>
-      <li>Vue.js</li>
-      <li>Quasar</li>
-      <li>SocketIO</li>
-      <li>Moongose</li>
-      <li>JWT</li>
-      <li>OAuth 2.0</li>
-      <li>TailwindCSS</li>
-      <li>Strapi CMS</li>
-    </ul>
-
-    <div class="mb-5">
-      <div class="text-xl w-full font-bold">{t.databases}</div>
-    </div>
-    <ul class="list-disc md:columns-3 columns-2 mx-6 mb-5">
-      <li>MongoDB</li>
-      <li>MySQL</li>
-    </ul>
-
-    <div class="mb-5">
-      <div class="text-xl w-full font-bold">{t.tools}</div>
-    </div>
-    <ul class="list-disc md:columns-3 columns-2 mx-6 mb-5">
-      <li>Docker</li>
-      <li>Git</li>
-      <li>GitHub</li>
-      <li>Visual Studio Code</li>
-      <li>Figma</li>
-    </ul>
-    <div class="mb-5">
-      <div class="text-xl w-full font-bold">{t.cloud}</div>
-    </div>
-    <ul class="list-disc md:columns-3 columns-2 mx-6 mb-5">
-      <li>AWS</li>
-      <li>Heroku</li>
-      <li>Netlify</li>
-      <li>MongoDB Atlas</li>
-    </ul>
-
-    <div class="mb-5">
-      <div class="text-3xl w-full font-bold">{t.languages}</div>
-    </div>
-    <ul class="list-disc md:columns-3 columns-2 mx-6 mb-5">
-      <li>{t.spanishLevel}</li>
-      <li>{t.englishLevel}</li>
-    </ul>
+  </section>
+  <section data-reveal>
+    <div class="section-head"><h2><Icon name="award" size={25} />{t.certifications}</h2></div>
+    {certificates.map(([name, url]) => (
+      <a class="certificate" href={url} target="_blank" rel="noopener noreferrer">
+        {name}<span class="text-link">{t.certificate} <Icon name="external-link" size={15} /></span>
+      </a>
+    ))}
+  </section>
 </BaseLayout>
+
+<style>
+  section { margin-top: clamp(36px, 4vw, 58px); }
+  .milestone { padding-left: 26px; position: relative; }
+  .milestone:not(:last-child) { padding-bottom: 26px; }
+  .milestone:not(:last-child)::before { content: ""; position: absolute; left: 5px; top: 10px; bottom: -12px; border-left: 1px solid var(--line); }
+  .milestone::after { content: ""; position: absolute; background: var(--mint); height: 11px; width: 11px; border-radius: 50%; top: 6px; left: 0; }
+  p { color: var(--muted); font-size: .94rem; margin-top: 6px; max-width: 72ch; }
+  .skill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; }
+  article { padding: 21px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+  article h3 { display: flex; align-items: center; gap: 10px; font-size: 1.02rem; margin-bottom: 16px; }
+  article :global(h3 svg) { color: var(--mint); }
+  .certificate { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; padding: 18px 0; gap: 10px; border-top: 1px solid var(--line); font-weight: 510; }
+  .certificate:hover { color: var(--mint); }
+</style>

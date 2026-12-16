@@ -1,0 +1,7 @@
+---
+import { getI18n } from "../i18n";
+const { t, href } = getI18n(Astro.url);
+---
+<a class="wordmark" href={href("/")} aria-label={`Bryan Quezada · ${t.home}`}>
+  <span>&lt;</span>BQ<span>/&gt;</span>
+</a>

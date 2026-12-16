@@ -2,14 +2,22 @@
 title: "BidAssist"
 description: "Real-time auction web application"
 images: ["/bidassist/Mockup-BidAssist.webp", "/bidassist/bidassist-1.png", "/bidassist/bidassist.webp", "/bidassist/bidassist-3.png"]
-badge: "1° place for best project"
+badge: "Best project · 1st place"
 tags: ["NodeJS", "Express", "MongoDB", "Redis", "Angular"]
 repoUrl: "https://github.com/BryanQuezada1910/BidAssistBackend"
 order: 4
 ---
 
-BidAssist is a real-time auction platform, developed as a final project of the **Backend Developer** course at Fusalmo. Working as a team with three other people, **we had a week to plan, develop, test, document and deploy the application.** This project, designed to demonstrate the knowledge acquired in more than 140 hours of training, was presented to programmers with extensive experience and **won first place for best project.**
+## The challenge
 
-Technologies Used: The platform was built using **Node.js, Express, Redis, and MongoDB for the backend,** along with **Angular and MaterializeCSS for the frontend.** Additionally, we use **JWT** for user session management, ensuring secure and efficient authentication.
+Bidders need to see the latest offer before deciding whether to raise it. The challenge was to update every participant’s screen as soon as a bid arrived.
 
-Featured Features: BidAssist allows users to place bids in real time, with an intuitive user interface and instant updates thanks to **WebSockets** integration.
+## My contribution
+
+I worked with three teammates on the final project for Fusalmo’s backend development course. After more than 140 hours of training, we had **one week** to plan, build, test, document and deploy BidAssist.
+
+## The solution
+
+We connected an Angular and MaterializeCSS frontend to a backend built with Node.js, Express, Redis and MongoDB. We used JWT to manage sessions and **WebSockets** to deliver each bid in real time.
+
+The project won **first place** at the final presentation to a panel of experienced developers.

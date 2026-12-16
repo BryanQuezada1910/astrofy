@@ -1,0 +1,54 @@
+---
+import Icon from "./Icon.astro";
+import { getI18n } from "../i18n";
+const { t } = getI18n(Astro.url);
+---
+<label class="theme-switch icon-button" title={t.changeTheme}>
+  <input type="checkbox" class="sr-only" data-theme-toggle aria-label={t.changeTheme} />
+  <Icon name="sun" class="sun" />
+  <Icon name="moon" class="moon" />
+</label>
+
+<script>
+  const root = document.documentElement;
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  let theme = root.dataset.theme ?? "night";
+  let activeTransition: ViewTransition | undefined;
+
+  function syncTheme() {
+    root.dataset.theme = theme;
+    document.querySelectorAll<HTMLInputElement>("[data-theme-toggle]").forEach((toggle) => {
+      toggle.checked = theme === "night";
+    });
+  }
+
+  document.addEventListener("change", (event) => {
+    const toggle = event.target;
+    if (!(toggle instanceof HTMLInputElement) || !toggle.matches("[data-theme-toggle]")) return;
+
+    theme = toggle.checked ? "night" : "secondarytheme";
+    try {
+      localStorage.setItem("theme", theme);
+    } catch {
+      // The theme still works for this visit if storage is blocked.
+    }
+
+    if (!document.startViewTransition || reducedMotion.matches) {
+      syncTheme();
+      return;
+    }
+
+    root.setAttribute("data-theme-transition", "");
+    const transition = document.startViewTransition(syncTheme);
+    activeTransition = transition;
+    transition.finished.finally(() => {
+      if (activeTransition === transition) {
+        root.removeAttribute("data-theme-transition");
+        activeTransition = undefined;
+      }
+    });
+  });
+
+  syncTheme();
+  document.addEventListener("astro:after-swap", syncTheme);
+</script>

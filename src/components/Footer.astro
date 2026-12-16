@@ -1,16 +1,55 @@
 ---
+import Icon from "./Icon.astro";
+import { EMAIL, SOCIALS } from "../config";
 import { getI18n } from "../i18n";
 const { t } = getI18n(Astro.url);
-const today = new Date();
+const { showContact } = Astro.props;
 ---
-
-<footer class="footer footer-center block mb-5 pt-10">
-  <div class="pb-2">
-    {today.getFullYear()} - Bryan Quezada 
-    <span>{t.contact} · <a href="mailto:alfonso191001@gmail.com" class="text-sky-600">alfonso191001@gmail.com</a></span>
-  </div>
-  <!-- <div class="inline opacity-75">
-    <a href="https://astrofy-template.netlify.app/" target="_blank" class="font-bold">Astrofy Template⚡️</a>
-  </div> -->
+<footer id={showContact ? "contact" : undefined} class="contact-block">
+  {showContact && <div class="contact-content" data-reveal>
+    <h2>{t.contactHeading}<span>.</span></h2>
+    <p>{t.contactText}</p>
+    <div class="contact-actions">
+      <div class="email-box">
+        <a href={`mailto:${EMAIL}`}><Icon name="mail" size={18} />{EMAIL}</a>
+        <button type="button" data-copy={EMAIL} data-success={t.copied} data-error={t.copyManual} aria-label={t.copy} title={t.copy}>
+          <Icon name="copy" size={17} class="copy-icon" />
+          <Icon name="check" size={17} class="success-icon" />
+        </button>
+        <span class="copy-status" role="status"></span>
+      </div>
+      {SOCIALS.map(({ name, icon, url }) => (
+        <a class="icon-button" href={url} aria-label={name} title={name} target="_blank" rel="noopener noreferrer">
+          <Icon name={icon} />
+        </a>
+      ))}
+    </div>
+  </div>}
+  <p class="copyright">© {new Date().getFullYear()} Bryan Quezada</p>
 </footer>
-<style></style>
+<button type="button" class="icon-button back-top" hidden aria-label={t.backTop} title={t.backTop}><Icon name="arrow-up" /></button>
+
+<script>
+  document.addEventListener("click", async (event) => {
+    if (!(event.target instanceof Element)) return;
+    const button = event.target.closest<HTMLButtonElement>("[data-copy]");
+    if (!button) return;
+    const message = button.nextElementSibling!;
+    try {
+      await navigator.clipboard.writeText(button.dataset.copy!);
+      message.textContent = button.dataset.success!;
+      button.classList.add("copied");
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(button.previousElementSibling!);
+      const selection = window.getSelection();
+      selection?.removeAllRanges();
+      selection?.addRange(range);
+      message.textContent = button.dataset.error!;
+    }
+    window.setTimeout(() => {
+      message.textContent = "";
+      button.classList.remove("copied");
+    }, 2500);
+  });
+</script>

@@ -3,15 +3,14 @@ description: "Registro de asistencia con tarjetas NFC"
 badge: "Proyecto de IoT"
 ---
 
-**YouAccess** es una aplicación web para registrar la asistencia de personas mediante tarjetas NFC.
+## El reto
 
-El sistema se compone de tres proyectos que trabajan en conjunto.
+El registro de asistencia empieza con una tarjeta física. El desafío era conectar esa lectura con un historial que las personas pudieran consultar y que los administradores pudieran usar para generar informes.
 
-**Dispositivo.** Una placa ESP32 programada en C y equipada con un módulo NFC lee las tarjetas.
+## Mi aporte
 
-**Backend.** Desarrollado con Node.js, Express y Socket.io, se encarga de la lógica del sistema, la conexión con MongoDB, la integración con el módulo NFC, el envío de correos con Nodemailer y la autenticación mediante JWT, entre otras funciones.
+Trabajé en la integración del lector NFC, el backend y la interfaz web. El lector usa una placa **ESP32** programada en C. El backend conecta el dispositivo con MongoDB mediante Node.js, Express y Socket.IO, y gestiona la autenticación con JWT y el envío de correos con Nodemailer.
 
-**Frontend.** Desarrollado con Quasar Framework, consulta la API para mostrar los datos en dos interfaces.
+## La solución
 
-- **Usuario.** Permite registrarse en el sistema y consultar todo el historial de asistencia personal.
-- **Administrador.** Permite consultar la asistencia de cualquier usuario, generar informes, asignar tarjetas NFC y crear departamentos, entre otras funciones.
+La aplicación en **Quasar** consulta la API y ofrece dos vistas. Cada usuario puede registrarse y consultar su historial de asistencia. Los administradores pueden asignar tarjetas, crear departamentos, revisar los registros de cualquier usuario y generar informes.

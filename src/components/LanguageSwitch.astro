@@ -1,23 +1,13 @@
 ---
+import Icon from "./Icon.astro";
 import { getI18n, localizedPath } from "../i18n";
-
 const { lang, t } = getI18n(Astro.url);
 const target = lang === "es" ? "en" : "es";
 const path = Astro.props.path ?? Astro.url.pathname;
 ---
-
-<a
-  class="btn btn-sm btn-outline rounded-full gap-1.5 px-3 normal-case"
-  href={localizedPath(path, target)}
-  hreflang={target}
-  aria-label={t.changeLanguage}
-  title={t.changeLanguage}
->
-  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" class="h-4 w-4">
-    <circle cx="12" cy="12" r="9" />
-    <ellipse cx="12" cy="12" rx="4" ry="9" />
-    <path d="M3 12h18" />
-  </svg>
-  <span class="sm:hidden">{target.toUpperCase()}</span>
-  <span class="hidden sm:inline" lang={target}>{target === "en" ? "English" : "Español"}</span>
+<a class="language-switch" href={localizedPath(path, target)} hreflang={target} aria-label={t.changeLanguage} title={t.changeLanguage}>
+  <Icon name="globe" size={17} />
+  <span class="lang-code">{target.toUpperCase()}</span>
+  <span class="lang-full" lang={target}>{target === "en" ? "English" : "Español"}</span>
+  <Icon class="lang-full ml-auto" name="arrow-left-right" size={16} />
 </a>

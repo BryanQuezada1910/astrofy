@@ -1,99 +1,110 @@
 ---
+import Icon from "./Icon.astro";
 import { getI18n } from "../i18n";
-const { t } = getI18n(Astro.url);
 
 interface Props {
-    images: string[];    
+  images: string[];
+  title: string;
+  slug: string;
 }
-
-const { images } = Astro.props;
+const { t } = getI18n(Astro.url);
+const { images, title, slug } = Astro.props;
 ---
 
-<div class="carousel w-full" id="carousel">
-    {images.map((image, index) => (
-        <div id={`item${index + 1}`} class="carousel-item w-full">
-            <img src={image} alt={`${t.carouselImage} ${index + 1}`} class="w-full aspect-video" />
+<project-gallery aria-label={t.gallery} role="region">
+  {[false, true].map(full => {
+    const Panel = full ? "dialog" : "div";
+    return (
+      <Panel class="gallery-panel" aria-label={t.gallery}>
+        <div class="track" tabindex="0" aria-label={t.gallery}>
+          {images.map((src, index) => (
+            <div class="slide" data-project={index === 0 ? slug : undefined}>
+              <img src={src} loading={index === 0 && !full ? "eager" : "lazy"} alt={`${title} · ${t.carouselImage} ${index + 1}`} />
+            </div>
+          ))}
         </div>
-    ))}
-</div>
-
-<div class="flex flex-wrap w-full justify-center gap-2 py-2">
-    {images.map((_, index) => (
-        <button 
-            data-index={index + 1}
-            aria-label={`${t.showImage} ${index + 1}`}
-            class="btn btn-sm btn-secondary btn-outline carousel-button"
-        >
-            {index + 1}
+        <button class="icon-button scale-button" aria-label={full ? t.close : t.zoom} title={full ? t.close : t.zoom}>
+          <Icon name={full ? "x" : "expand"} size={18} />
         </button>
-    ))}
-</div>
+        {images.length > 1 && (
+          <div class="controls">
+            <button class="icon-button" data-step="-1" aria-label={t.prevImage}><Icon name="chevron-left" /></button>
+            <span aria-live="polite"><b>1</b> / {images.length}</span>
+            <button class="icon-button" data-step="1" aria-label={t.nextImage}><Icon name="chevron-right" /></button>
+          </div>
+        )}
+      </Panel>
+    );
+  })}
+</project-gallery>
 
-<script is:inline>
-    function initCarousel() {
-        const buttons = document.querySelectorAll('.carousel-button');
-        const carousel = document.getElementById('carousel');
-        const items = document.querySelectorAll('.carousel-item');
-
-        if (!buttons.length || !carousel || !items.length) return;
-
-        buttons[0]?.classList.add('btn-active');
-
-        const clickHandlers = new Map();
-
-        buttons.forEach(button => {
-            const handler = () => {
-                const index = button.getAttribute('data-index');
-                const target = document.getElementById(`item${index}`);
-                
-                buttons.forEach(btn => btn.classList.remove('btn-active'));
-                button.classList.add('btn-active');
-                
-                if (target) {
-                    target.scrollIntoView({ 
-                        behavior: 'smooth',
-                        block: 'nearest',
-                        inline: 'start'
-                    });
-                }
-            };
-
-            clickHandlers.set(button, handler);
-            button.addEventListener('click', handler);
+<script>
+  class ProjectGallery extends HTMLElement {
+    connectedCallback() {
+      const dialog = this.querySelector("dialog")!;
+      const [preview, full] = this.querySelectorAll<HTMLElement>(".track");
+      const count = preview.children.length;
+      const index = (track: HTMLElement) => Math.round(track.scrollLeft / track.clientWidth);
+      const show = (track: HTMLElement, slide: number, instant = false) => {
+        track.scrollTo({
+          left: ((slide + count) % count) * track.clientWidth,
+          behavior: instant ? "instant" : "auto",
         });
+      };
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
-                    const id = entry.target.id;
-                    const index = id.replace('item', '');
-                    
-                    buttons.forEach(btn => {
-                        const btnIndex = btn.getAttribute('data-index');
-                        btn.classList.toggle('btn-active', btnIndex === index);
-                    });
-                }
-            });
-        }, {
-            root: carousel,
-            threshold: 0.5,
-            rootMargin: '0px'
-        });
-
-        items.forEach(item => observer.observe(item));
-
-        return () => {
-            buttons.forEach(button => {
-                const handler = clickHandlers.get(button);
-                if (handler) {
-                    button.removeEventListener('click', handler);
-                }
-            });
-            observer.disconnect();
+      for (const track of [preview, full]) {
+        const panel = track.parentElement!;
+        const counter = panel.querySelector("b");
+        track.onscroll = () => {
+          if (counter && track.clientWidth) counter.textContent = String(index(track) + 1);
         };
+        panel.querySelectorAll<HTMLButtonElement>("[data-step]").forEach(button => {
+          button.onclick = () => show(track, index(track) + Number(button.dataset.step));
+        });
+        panel.onkeydown = (event) => {
+          if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+          event.preventDefault();
+          show(track, index(track) + (event.key === "ArrowRight" ? 1 : -1));
+        };
+      }
+      const open = () => {
+        const current = index(preview);
+        dialog.showModal();
+        show(full, current, true);
+      };
+      const close = () => {
+        show(preview, index(full), true);
+        dialog.close();
+      };
+      preview.onclick = open;
+      this.querySelector<HTMLButtonElement>(".scale-button")!.onclick = open;
+      dialog.querySelector<HTMLButtonElement>(".scale-button")!.onclick = close;
+      dialog.oncancel = (event) => {
+        event.preventDefault();
+        close();
+      };
     }
-
-    document.addEventListener('astro:page-load', initCarousel);
-    
-    initCarousel();
+  }
+  customElements.define("project-gallery", ProjectGallery);
 </script>
+
+<style>
+  project-gallery { display: block; margin: 32px 0; }
+  .gallery-panel { position: relative; }
+  .track { overflow-x: auto; display: flex; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scroll-behavior: smooth; scrollbar-width: none; border-radius: 17px; }
+  .track::-webkit-scrollbar { display: none; }
+  .slide { height: 100%; grid-template-rows: minmax(0, 1fr); flex: 0 0 100%; scroll-snap-align: start; display: grid; place-items: center; min-width: 0; }
+  .slide:not([data-project]) { background: var(--surface); }
+  .slide img { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
+  project-gallery > div .track { cursor: zoom-in; aspect-ratio: 16/9; }
+  project-gallery > div [data-project] img { width: 88%; filter: drop-shadow(0 10px 14px #0004); }
+  .controls { margin: 12px auto 0; display: flex; align-items: center; justify-content: center; gap: 18px; font-variant-numeric: tabular-nums; font-size: .88rem; }
+  .controls span { min-width: 3.6em; text-align: center; }
+  .scale-button { position: absolute; top: 10px; right: 10px; box-shadow: 0 4px 18px #0002; }
+  dialog { position: fixed; inset: 0; padding: 0; border: none; color: white; margin: auto; background: #080c13; width: 100vw; max-width: none; height: 100dvh; max-height: none; }
+  dialog .track { height: calc(100% - 84px - env(safe-area-inset-bottom)); border-radius: 0; }
+  dialog .slide { background: transparent; }
+  dialog .slide img { max-height: 100%; }
+  dialog .controls { margin-top: 12px; }
+  :global(body:has(project-gallery dialog[open])) { overflow: hidden; }
+</style>

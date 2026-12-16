@@ -1,48 +1,57 @@
 ---
-import { type projectsSchema } from "../content/config";
+import type { projectsSchema } from "../content/config";
 import BaseLayout from "./BaseLayout.astro";
 import { getI18n } from "../i18n";
 import Carousel from "@components/Carousel.astro";
+import Technologies from "@components/Technologies.astro";
+import Icon from "@components/Icon.astro";
 
 export interface Props extends projectsSchema {}
 
 const { title, description, pubDate, updatedDate, images = [], badge, tags = [], url, repoUrl } = Astro.props;
 const { lang, t, href } = getI18n(Astro.url);
 const displayDate = pubDate?.toLocaleDateString(lang, { month: "long", year: "numeric" });
-const pathUrl = Astro.url.pathname;
+const slug = Astro.params.slug!;
 ---
 
 <BaseLayout title={title} description={description} image={images[0]} sideBarActiveItemID="projects" ogType="article">
-  <main class="md:flex md:justify-center">
-    <article class="prose prose-lg max-w-[750px] prose-img:mx-auto" transition:name={pathUrl}>
-      {images.length > 0 ? (
-        <Carousel images={images} />
+  <article class="case">
+    <a class="text-link" href={href("/projects")}><Icon name="arrow-left" size={16} />{t.projects}</a>
+    <h1>{title}</h1>
+    <p class="summary">{description}</p>
+    <div class="metadata">
+      {badge && <strong>{badge}</strong>}
+      {pubDate && <span>{t.published} <time>{displayDate}</time></span>}
+      {updatedDate && <span>{t.updated} <time>{updatedDate}</time></span>}
+    </div>
+    <Technologies tags={tags} linked />
+    <div class="actions">
+      {url && <a href={url} target="_blank" rel="noopener noreferrer" class="action primary">{t.viewProject}<Icon name="external-link" size={18} /></a>}
+      {repoUrl ? (
+        <a href={repoUrl} target="_blank" rel="noopener noreferrer" class="action"><Icon name="github" size={18} />{t.repository}</a>
       ) : (
-        <img src="/image-not-found.webp" alt={t.imageUnavailable} class="w-full" />
+        <span><Icon name="lock-keyhole" size={14} /> {t.privateRepository}</span>
       )}
-      <h1 class="title my-2 text-4xl font-bold" transition:name={`${title}-transition`}>{title}</h1>
-      {url && <a href={url} target="_blank" class="text-sky-600">{t.viewProject}</a> <br/>}
-      {repoUrl ? (<a href={repoUrl} target="_blank" class="text-sky-600">{t.repository}</a> <br/>) : ( <span class="text-error">{t.privateRepository}</span> <br/>)}
-      {pubDate && <div>{t.published} <time>{displayDate}</time></div>}
-      {badge && <div class="badge badge-secondary h-auto text-center my-1 mr-1"><b>{badge}</b></div>}
-      {
-        tags &&
-          tags.map((tag) => (
-            <a href={href(`/projects/tag/${tag}`)} class="badge badge-outline mr-2 no-underline">
-              {tag}
-            </a>
-          ))
-      }
-      {
-        updatedDate && (
-          <div>
-            {" "}
-            {t.updated} · <time>{updatedDate}</time>{" "}
-          </div>
-        )
-      }
-      <div class="divider my-2"></div>
-      <slot />
-    </article>
-  </main>
+    </div>
+    {images.length > 0 && (
+      <div transition:name={`preview-${slug}`}>
+        <Carousel images={images} title={title} slug={slug} />
+      </div>
+    )}
+    <div class="story"><slot /></div>
+  </article>
 </BaseLayout>
+
+<style>
+  .case { max-width: 880px; margin-inline: auto; }
+  h1 { margin: 20px 0 10px; }
+  .summary { font-size: 1.12rem; color: var(--muted); }
+  .metadata, .actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: .87rem; color: var(--muted); margin: 18px 0; }
+  .metadata strong { color: var(--mint); font-weight: 580; }
+  .actions { margin-top: 26px; }
+  .story { max-width: 72ch; margin-inline: auto; }
+  .story :global(h2) { font-size: 1.48rem; margin: 38px 0 14px; }
+  .story :global(p) { color: var(--muted); margin-bottom: 14px; line-height: 1.85; }
+  .story :global(a) { color: var(--mint); text-decoration: underline; text-underline-offset: 3px; }
+  .story :global(strong) { color: var(--text); font-weight: 630; }
+</style>
